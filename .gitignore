@@ -1,0 +1,4 @@
+# resume.pdf는 배포 때 GitHub Actions가 index.html에서 새로 만든다.
+resume.pdf
+_site/
+__pycache__/

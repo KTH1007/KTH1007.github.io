@@ -1,9 +1,9 @@
 # 김태헌 이력서 (GitHub Pages)
 
-신입 백엔드 개발자 김태헌의 웹 이력서입니다. 정적 HTML 한 파일로 만들어져 있어 빌드 과정이 없습니다.
+신입 백엔드 개발자 김태헌의 웹 이력서입니다. 본문은 정적 HTML 한 파일이고, PDF는 배포할 때 자동으로 만들어집니다.
 
 - 웹: https://kth1007.github.io/
-- 인쇄: 페이지 우측 상단의 `PDF 인쇄 / 저장` 버튼을 누르면 A4 3쪽으로 인쇄됩니다.
+- PDF: 페이지 우측 상단의 `PDF 다운로드` 버튼을 누르면 `resume.pdf`가 `김태헌_백엔드_이력서.pdf` 이름으로 내려받아집니다. A4 4쪽이고, 브라우저 인쇄 창을 거치지 않아 날짜나 제목 머리글이 찍히지 않습니다.
 
 ## 구성
 
@@ -18,9 +18,23 @@
 
 ## 파일
 
-- `index.html`: 이력서 본문. 스타일은 파일 안에 들어 있고 외부 요청이 없습니다.
-- `.nojekyll`: GitHub Pages가 Jekyll 처리를 하지 않도록 합니다.
+- `index.html`: 이력서 본문. 스타일은 파일 안에 있고, 인쇄용 스타일은 `@media print` 블록에 있습니다.
+- `fonts/pretendard/`: Pretendard 웹폰트(400, 600, 700, 800 굵기)와 라이선스(SIL OFL 1.1). 어느 OS에서 열어도, PDF로 만들어도 같은 글꼴로 보이게 합니다.
+- `scripts/build_pdf.py`: 헤드리스 Chromium으로 `index.html`을 A4 PDF로 만듭니다.
+- `.github/workflows/deploy.yml`: `main`에 push하면 PDF를 새로 만들고 사이트와 함께 배포합니다.
+
+## 배포 설정 (처음 한 번)
+
+저장소 Settings -> Pages -> Build and deployment -> Source를 `GitHub Actions`로 바꿉니다. 이후에는 `index.html`을 고쳐서 push하면 PDF까지 자동으로 갱신됩니다.
+
+## 로컬에서 PDF 확인
+
+```bash
+pip install playwright
+python -m playwright install chromium
+python scripts/build_pdf.py
+```
 
 ## 수정 방법
 
-문구는 `index.html` 안의 해당 섹션을 직접 고치면 됩니다. 인쇄용 스타일은 같은 파일의 `@media print` 블록에 있습니다.
+문구는 `index.html` 안의 해당 섹션을 직접 고치면 됩니다. 프로젝트 불릿의 `증상:` 같은 머리말은 `<span class="lb">증상:</span>`으로 감싸면 강조 색이 들어갑니다.
