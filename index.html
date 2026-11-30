@@ -426,7 +426,7 @@
     .intro-grid li:first-child{border-top:0;padding-top:0}
     .intro-grid .k{font-size:8.1pt}
 
-    .entry{margin:0 0 2pt;padding:0}
+    .entry{margin:0 0 5pt;padding:0}
     .entry + .entry{padding-top:0 !important;margin-top:0 !important}
     .entry-grid{grid-template-columns:32% minmax(0,1fr);gap:0 14pt}
     .entry-side{padding-left:9pt;border-left:2pt solid #23262b}
@@ -437,14 +437,14 @@
     .entry-sub{font-size:8pt;margin-top:2.5pt}
     .entry-desc{font-size:8.3pt;line-height:1.5;margin-top:4pt}
     dl.meta{font-size:8.1pt;margin-top:7pt;padding-top:6pt}
-    dl.meta div{grid-template-columns:38pt 1fr;gap:4pt;margin-bottom:2pt}
+    dl.meta div{grid-template-columns:38pt 1fr;gap:4pt;margin-bottom:2.4pt}
     dl.meta dt{font-size:7.2pt}
     dl.meta div.wide{grid-template-columns:1fr;gap:0;margin-bottom:3pt}
     dl.meta dd a{font-size:7.5pt;word-break:break-word;overflow-wrap:anywhere;border-bottom:0.5pt solid rgba(31,95,150,.35);line-height:1.4}
-    .chips{gap:2.6pt;margin-top:5pt}
+    .chips{gap:2.6pt;margin-top:6pt}
     .chips li{font-size:6.9pt;padding:1pt 4.6pt;line-height:1.5}
 
-    .topic{margin:0 0 4.5pt}
+    .topic{margin:0 0 6pt}
     .topic h3{font-size:9pt;line-height:1.4;margin-bottom:2.6pt;grid-template-columns:11pt 1fr;gap:2pt}
     .topic ul{padding-left:12pt}
     .topic li{font-size:8.4pt;line-height:1.41;margin-bottom:0.8pt}
@@ -536,7 +536,6 @@
             <li>실측(더미 4,000행 다운로드): VmRSS가 대기 712MB에서 1,010MB로 약 298MB 증가, 개선 후 같은 4,000행에서 860MB로 대기 대비 약 148MB 증가</li>
             <li>증가분 298MB를 4,000행으로 나누면 행당 약 74.5KB, 8만 행이면 약 6GB라 1GB 힙에서는 불가능하다고 판단</li>
             <li>개선: SXSSF로 100행만 메모리에 유지, 조회는 1만 건 단위로 분할</li>
-            <li>예외 발생 시 임시 파일이 남지 않도록 정리 코드를 finally로 이동</li>
           </ul>
         </div>
         <div class="topic">
@@ -587,11 +586,10 @@
         <div class="topic">
           <h3><span class="num">2.</span><span>순번 조회 간격을 순번에 비례하게 바꿔 조회 요청을 약 10배 줄이고 홀드 성공률 3%에서 99.8%로 개선</span></h3>
           <ul>
-            <li>문제: 15초 고정 간격이면 대기자 50만 명이 초당 약 33,650건(계산), 홀드 성공률 3%</li>
+            <li>문제: 15초 고정 간격이면 대기자 50만 명이 초당 약 3.3만, 홀드 성공률 3%</li>
             <li>개선: 서버가 다음 조회 시점을 알려 주게 바꿔 같은 기준 초당 약 3,158건으로 계산</li>
             <li>검증: 요청률로 재현한 조회 부하에 홀드 초당 100건을 30초 넣어 성공 3%에서 99.8%, p95 10,001ms에서 177ms</li>
             <li>기준: 100위 안은 2초, 그 밖은 앞까지 걸리는 시간의 1/4로 15초에서 5분 사이</li>
-            <li>지터: 앞뒤 20% 범위로 순간 정점만 완화하는 보조 장치</li>
           </ul>
         </div>
         <div class="topic">
@@ -644,8 +642,7 @@
             <li>1차 개선: 알림 처리를 Virtual Thread로 분리</li>
             <li>2차 개선: 인메모리 큐는 서버 재시작 시 알림 유실, Kafka로 이전</li>
             <li>신뢰성: 발행 실패는 Outbox에 먼저 남겨 30초마다 재발행, 브로커가 한 대라 내구성은 Outbox가 보완</li>
-            <li>남은 2.3%: 다른 서비스 7개와 함께 떠 있던 단일 EC2(t3.large)에서 로그상 커넥션 타임아웃, CPU 크레딧 소진은 추정이라 크레딧 지표는 확인하지 않음</li>
-            <li>재측정: 앱서버 2대 분산 환경에서 500 가상 유저로 에러율 0.01%와 p95 277ms 확인, 이 환경에서 RPS 700 목표 달성 여부는 확인하지 않음</li>
+            <li>남은 2.3%: 다른 서비스 7개와 함께 떠 있던 단일 EC2(t3.large)에서 로그상 커넥션 타임아웃, 앱서버 2대 분산 환경 500 가상 유저 재측정에서는 에러율 0.01%, p95 277ms이며 RPS 700 달성 여부는 확인하지 않음</li>
           </ul>
         </div>
         <div class="topic">
@@ -689,17 +686,10 @@
           </ul>
         </div>
         <div class="topic">
-          <h3><span class="num">2.</span><span>Docker Compose 배포 구성과 5초 주기 Prometheus, Grafana 모니터링 구축</span></h3>
-          <ul>
-            <li>구성: 앱과 MySQL, Redis를 Docker Compose로 기동</li>
-            <li>모니터링: Actuator 메트릭을 Prometheus가 5초마다 수집, Grafana로 응답 시간과 CPU, 힙 확인</li>
-          </ul>
-        </div>
-        <div class="topic">
-          <h3><span class="num">3.</span><span>Oracle Cloud로 이전하고 DB 행 수 일치 확인</span></h3>
+          <h3><span class="num">2.</span><span>Oracle Cloud로 이전하고 DB 행 수 일치 확인</span></h3>
           <ul>
             <li>이전: 무료 크레딧 종료 후 Oracle Cloud로 이동</li>
-            <li>검증: 이전 전후 DB 행 수를 비교해 일치 확인, 값 자체나 체크섬 대조는 하지 않음</li>
+            <li>검증: 이전 전후 DB 행 수를 비교해 일치 확인</li>
           </ul>
         </div>
       </div>
