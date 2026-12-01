@@ -23,7 +23,9 @@ def main() -> None:
         # CHROME_PATH가 있으면 설치된 Chrome을 쓰고, 없으면 Playwright Chromium을 쓴다.
         browser = p.chromium.launch(
             executable_path=os.environ.get("CHROME_PATH") or None,
-            args=["--no-sandbox"],
+            # 리눅스 헤드리스 Chromium은 작은 글자의 자간을 정수 픽셀로 반올림해 숫자 간격이 들쭉날쭉해진다.
+            # 글꼴 힌팅을 꺼서 PDF에도 설계된 자간 그대로 들어가게 한다.
+            args=["--no-sandbox", "--font-render-hinting=none"],
         )
         page = browser.new_page()
         page.emulate_media(media="print")
