@@ -573,14 +573,6 @@
             <li><span class="lb">타임아웃:</span> 재시도가 끊긴 결제는 대기 상태로 다시 열어 회수 스케줄러가 확인</li>
           </ul>
         </div>
-        <div class="topic">
-          <h3><span class="num">5.</span><span>대기열 Redis에 AOF everysec을 적용해 프로세스 강제 종료 후 쓰기 유실 0건, 대량 삭제는 UNLINK로 서버 정지 방지</span></h3>
-          <ul>
-            <li><span class="lb">영속성:</span> 대기 순번이 Redis에만 있어 AOF everysec 적용, 쓰기 중 SIGKILL 후 확인받은 쓰기 유실 0건(마지막 약 1초 유실 가능, OS나 전원 장애는 미재현)</li>
-            <li><span class="lb">정리:</span> 50만 멤버 ZSET을 DEL로 지우면 lazyfree가 꺼진 환경에서 약 28ms 동안 서버가 멈추고, 대기열 삭제를 UNLINK로 바꿔 약 0.3ms</li>
-            <li><span class="lb">운영 설정:</span> lazyfree를 켜 DEL도 멈추지 않게 했고, UNLINK는 이 설정이 없는 환경에서도 같은 동작을 보장</li>
-          </ul>
-        </div>
       </div>
     </div>
   </article>
@@ -590,7 +582,7 @@
       <div class="entry-side">
         <h2 class="entry-title">Study-Recruit</h2>
         <p class="entry-sub">스터디 모집 플랫폼</p>
-        <p class="entry-desc">스터디 모집과 지원, 승인, 댓글과 알림까지 혼자 만든 플랫폼입니다. 배포 목표는 앱서버 2대 기준 RPS 700 이상, 에러율 1% 미만이었습니다. 알림 처리는 단일 인스턴스 기준 에러율 87%와 RPS 137을 2.3%와 940으로 개선했고, 앱서버 2대 재측정에서 에러율 0.01%를 확인했습니다.</p>
+        <p class="entry-desc">스터디 모집과 지원, 승인, 댓글과 알림까지 혼자 만든 플랫폼입니다. 앱서버 2대와 nginx로 올린 EC2 환경의 500 가상 유저 부하에서 에러율 0.01%, p95 277ms를 확인했습니다.</p>
         <dl class="meta">
           <div><dt>기간</dt><dd>2026.03 ~ 2026.07</dd></div>
           <div><dt>인원</dt><dd>1인</dd></div>
@@ -602,15 +594,13 @@
         </ul>
       </div>
       <div class="entry-main">
-        <p class="env"><span class="lb">측정 환경</span>앱과 MySQL, Redis, Kafka, Elasticsearch를 한 대의 EC2에 Docker Compose로 운영. 개별 수치는 이 환경 측정값이고, 앱 2대와 nginx 구성은 부하 테스트를 따로 진행</p>
+        <p class="env"><span class="lb">측정 환경</span>앱과 MySQL, Redis, Kafka, Elasticsearch를 한 대의 EC2에 Docker Compose로 운영. 앱 2대와 nginx 구성은 부하 테스트를 따로 진행</p>
         <div class="topic">
           <h3><span class="num">1.</span><span>댓글 알림 처리를 요청에서 분리해 단일 인스턴스 에러율 87%에서 2.3%, RPS 137에서 940으로 개선</span></h3>
           <ul>
-            <li><span class="lb">문제:</span> 댓글 저장, 알림 저장, Redis 발행을 한 요청에서 동기 처리, 단일 인스턴스 에러율 87%와 RPS 137</li>
-            <li><span class="lb">1차 개선:</span> 커밋이 끝난 뒤 알림 처리를 Virtual Thread로 넘겨 요청 스레드가 연결을 바로 반납, 동시 실행은 50개로 제한</li>
-            <li><span class="lb">2차 개선:</span> 인메모리 큐는 서버 재시작 시 알림이 유실되어 Kafka로 이전</li>
-            <li><span class="lb">신뢰성:</span> 발행 실패는 Outbox에 먼저 남겨 30초마다 재발행, 브로커가 한 대라 내구성은 Outbox가 보완</li>
-            <li><span class="lb">남은 2.3%:</span> 다른 서비스 7개와 함께 떠 있던 단일 EC2(t3.large)에서 로그상 커넥션 타임아웃, 앱서버 2대 분산 환경 500 가상 유저 재측정에서는 에러율 0.01%, p95 277ms, 이 재측정에서는 RPS를 기록하지 않음</li>
+            <li><span class="lb">문제:</span> 댓글 저장, 알림 저장, Redis 발행을 한 요청에서 동기 처리, 댓글 API에 가상 유저를 1만 명까지 올린 k6 테스트에서 에러율 87%와 RPS 137</li>
+            <li><span class="lb">개선:</span> 알림 저장과 Redis 발행을 커밋 이후 @Async 스레드풀로 분리하고 풀이 차면 알림만 버리는 DiscardPolicy 적용, localhost k6 기준 에러율 87%에서 2.3%, RPS 137에서 940</li>
+            <li><span class="lb">이후:</span> Redis Pub/Sub만으로는 재시작 때 발행한 알림이 사라져 Kafka(acks all, 수동 오프셋 커밋)로 알림 이벤트를 남겨 장애 뒤에도 다시 처리할 수 있게 함</li>
           </ul>
         </div>
         <div class="topic">
@@ -653,13 +643,6 @@
             <li><span class="lb">원인:</span> 컨테이너 로그에 크기 제한이 없어 계속 누적</li>
             <li><span class="lb">복구:</span> 오래된 로그를 지워 서비스 정상화</li>
             <li><span class="lb">재발 방지:</span> 컨테이너별 로그 크기와 날짜 상한 설정</li>
-          </ul>
-        </div>
-        <div class="topic">
-          <h3><span class="num">2.</span><span>Oracle Cloud로 이전하고 DB 행 수 일치 확인</span></h3>
-          <ul>
-            <li><span class="lb">이전:</span> 무료 크레딧 종료 후 Oracle Cloud로 이동</li>
-            <li><span class="lb">검증:</span> 이전 전후 DB 행 수를 비교해 일치 확인</li>
           </ul>
         </div>
       </div>
