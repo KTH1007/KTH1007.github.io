@@ -13,8 +13,8 @@
     --text:#353a42;
     --muted:#646b77;
     --line:#e3e6eb;
-    --accent:#1f5f96;
-    --accent-dark:#174a76;
+    --accent:#1a1c20;
+    --accent-dark:#1a1c20;
     --chip:#f1f3f6;
     --chip-line:#dfe3ea;
     --env:#f5f6f8;
@@ -58,6 +58,13 @@
     line-height:1.15;
     font-weight:800;
     letter-spacing:0.02em;
+  }
+  .role{
+    margin:8px 0 0;
+    color:var(--body);
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:0;
   }
   .contact{
     display:flex;
@@ -119,15 +126,6 @@
     font-weight:800;
     letter-spacing:0.02em;
   }
-  .sec-head h2::before{
-    content:"";
-    display:inline-block;
-    width:8px;
-    height:8px;
-    margin-right:10px;
-    background:var(--accent);
-    vertical-align:2px;
-  }
 
   /* ---------- intro ---------- */
   .intro-grid{
@@ -178,9 +176,9 @@
   .entry-sub{
     display:inline;
     margin:0 0 0 10px;
-    color:var(--accent);
+    color:var(--muted);
     font-size:13.5px;
-    font-weight:700;
+    font-weight:600;
   }
   .entry-desc{
     margin:7px 0 0;
@@ -209,7 +207,7 @@
     font-size:12.5px;
   }
   dl.meta dd{margin:0;color:#31363e}
-  dl.meta dd a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(31,95,150,.3)}
+  dl.meta dd a{color:var(--ink);text-decoration:none;border-bottom:1px solid #b9bec6}
   dl.meta dd a + a{margin-left:14px}
   dl.meta dd a:hover{border-bottom-color:var(--accent)}
   dl.meta .nb{white-space:nowrap}
@@ -258,12 +256,13 @@
     margin:0 0 7px;
     color:var(--ink);
     font-size:15.5px;
-    font-weight:700;
+    font-weight:600;
     line-height:1.5;
     break-after:avoid;
     page-break-after:avoid;
   }
-  .topic h3 .num{color:var(--accent);font-weight:800}
+  .topic h3 .num{color:var(--ink);font-weight:700}
+  .topic h3 .m{font-weight:800;background:linear-gradient(transparent 62%, #e4e7eb 62%);padding:0 1px}
   .topic ul{
     margin:0;
     padding-left:24px;
@@ -278,7 +277,7 @@
   }
   .topic li:last-child{margin-bottom:0}
   .topic li::marker{color:#a3a9b3}
-  .topic li .lb{color:var(--accent-dark);font-weight:600}
+  .topic li .lb{color:var(--muted);font-weight:600}
   .topic h3 > span:last-child{text-wrap:balance}
   .topic li,.entry-desc,.env,.intro-grid .v{text-wrap:pretty}
 
@@ -362,6 +361,7 @@
     body{background:#fff}
     .page{width:100%;margin:0;padding:30px 20px 40px;border-radius:0;box-shadow:none}
     .masthead .name{font-size:28px}
+    .role{font-size:15px}
     .masthead{display:flex;flex-direction:column}
     .pdf-btn{position:static;order:9;align-self:flex-start;margin:16px 0 0;padding:8px 16px}
     .contact{flex-direction:column;align-items:flex-start;gap:3px}
@@ -395,6 +395,7 @@
 
     header.masthead{padding-bottom:11pt;border-bottom:1.6pt solid #1a1c20}
     .masthead .name{font-size:24pt}
+    .role{font-size:11pt;margin-top:4pt}
     .contact{font-size:9pt;margin-top:7pt;gap:0 8pt}
     .contact li{gap:8pt}
 
@@ -404,7 +405,6 @@
       border-bottom:1.4pt solid #1a1c20;
     }
     .sec-head h2{font-size:11.5pt}
-    .sec-head h2::before{width:5pt;height:5pt;margin-right:6pt;vertical-align:1pt}
 
     .intro-grid li{grid-template-columns:64pt 1fr;gap:8pt;padding:4.6pt 0;font-size:9.6pt;line-height:1.58}
     .intro-grid li:first-child{padding-top:0}
@@ -419,7 +419,7 @@
     dl.meta{font-size:8.9pt;margin-top:5pt;gap:1pt 14pt}
     dl.meta div{gap:4pt}
     dl.meta dt{font-size:8.2pt}
-    dl.meta dd a{border-bottom:0.5pt solid rgba(31,95,150,.35)}
+    dl.meta dd a{border-bottom:0.5pt solid #b9bec6}
     dl.meta dd a + a{margin-left:9pt}
     .chips{gap:2.8pt;margin-top:5pt}
     .chips li{font-size:7.6pt;padding:1pt 5pt;line-height:1.5}
@@ -456,6 +456,7 @@
   <header class="masthead">
     <a class="pdf-btn" href="resume.pdf" download="김태헌 이력서.pdf">PDF 다운로드</a>
     <h1 class="name">김태헌</h1>
+    <p class="role">신입 백엔드 개발자 | Java, Kotlin, Spring Boot</p>
     <ul class="contact">
       <li><a href="mailto:rlaxogjs2684@gmail.com">rlaxogjs2684@gmail.com</a></li>
       <li><a href="tel:+821022122684">010-2212-2684</a></li>
@@ -490,7 +491,7 @@
       </div>
       <div class="entry-main">
         <div class="topic">
-          <h3><span class="num">1.</span><span>엑셀 다운로드 청크 적재 전환으로 더미 4,000행 VmRSS 1,010MB에서 860MB로 감소</span></h3>
+          <h3><span class="num">1.</span><span>엑셀 다운로드 청크 적재 전환으로 더미 4,000행 VmRSS <span class="m">1,010MB에서 860MB로</span> 감소</span></h3>
           <ul>
             <li>하루 최대 8만 행을 한 번에 메모리에 올리는 구조, 1GB 힙에서 OOM 위험</li>
             <li><span class="lb">원인:</span> XSSF가 워크북 전체를 힙에 적재, MyBatis 조회도 전체 건수를 한 번에 읽음</li>
@@ -500,7 +501,7 @@
           </ul>
         </div>
         <div class="topic">
-          <h3><span class="num">2.</span><span>통계 조회 집계 테이블과 복합 인덱스로 스캔 행 3,939에서 14로 단축</span></h3>
+          <h3><span class="num">2.</span><span>통계 조회 집계 테이블과 복합 인덱스로 스캔 행 <span class="m">3,939에서 14로</span> 단축</span></h3>
           <ul>
             <li>필터 조합마다 여러 테이블을 조인해 집계, 원본이 일 단위로 쌓여 조회 비용이 함께 증가</li>
             <li>Redis 캐시는 키가 매번 달라 히트율이 낮다고 보고 후보에서 배제</li>
@@ -533,7 +534,7 @@
       <div class="entry-main">
         <p class="env"><span class="lb">측정 환경</span>맥 한 대의 Docker Compose, k6 부하, 가짜 PG. 목표는 대기자 50만 명에 승격 초당 100명</p>
         <div class="topic">
-          <h3><span class="num">1.</span><span>커밋 후 연결 점유 제거로 홀드 p95 3,018ms에서 11~15ms로 개선</span></h3>
+          <h3><span class="num">1.</span><span>커밋 후 연결 점유 제거로 홀드 p95 <span class="m">3,018ms에서 11~15ms로</span> 개선</span></h3>
           <ul>
             <li><span class="lb">증상:</span> 승격을 초당 50건에서 100건으로 올리자 홀드 p95가 9ms에서 3,018ms로 급증</li>
             <li><span class="lb">단서:</span> 앱 CPU와 DB는 한가한데 커넥션 풀 20개가 모두 사용 중</li>
@@ -544,7 +545,7 @@
           </ul>
         </div>
         <div class="topic">
-          <h3><span class="num">2.</span><span>순번 조회 간격을 순번에 비례하게 바꿔 조회 요청을 약 10배 줄이고 홀드 성공률 3%에서 99.8%로 개선</span></h3>
+          <h3><span class="num">2.</span><span>순번 비례 조회 간격으로 조회 요청 <span class="m">약 10배 감소</span>, 홀드 성공률 <span class="m">3%에서 99.8%로</span> 개선</span></h3>
           <ul>
             <li><span class="lb">문제:</span> 15초 고정 간격이면 대기자 50만 명이 초당 약 3.3만, 홀드 성공률 3%</li>
             <li><span class="lb">개선:</span> 서버가 다음 조회 시점을 알려 주게 바꿔 같은 기준 초당 약 3,158건으로 계산</li>
@@ -553,7 +554,7 @@
           </ul>
         </div>
         <div class="topic">
-          <h3><span class="num">3.</span><span>좌석 선점 정합성을 DB 최종 판정으로 구성해 이중 판매 차단</span></h3>
+          <h3><span class="num">3.</span><span>좌석 선점 정합성을 DB 최종 판정으로 구성해 <span class="m">이중 판매 차단</span></span></h3>
           <ul>
             <li><span class="lb">1차 필터:</span> Redis Lua의 SET NX PX로 이미 잡힌 좌석 요청이 DB 연결을 붙잡지 않게 차단</li>
             <li><span class="lb">확정:</span> 대기열을 통과한 요청만 DB에서 AVAILABLE 조건부 UPDATE로 확정, 영향 행이 0이면 409 응답</li>
@@ -563,7 +564,7 @@
           </ul>
         </div>
         <div class="topic">
-          <h3><span class="num">4.</span><span>결제 멱등키가 실패 응답까지 재생됨을 실제 호출로 확인하고 실패 시도별 키 교체로 재시도가 새 요청으로 처리되게 개선</span></h3>
+          <h3><span class="num">4.</span><span>실패 응답까지 재생되는 결제 멱등키를 시도별 키로 바꿔 재시도를 새 요청으로 처리</span></h3>
           <ul>
             <li><span class="lb">의심:</span> 승인 멱등키를 예약당 하나로 고정하면 거절 후 재시도가 첫 거절 응답을 그대로 재수신</li>
             <li><span class="lb">단위 테스트 한계:</span> mockk 게이트웨이 테스트로는 잡히지 않아 실제 Toss 호출로 확인</li>
@@ -596,7 +597,7 @@
       <div class="entry-main">
         <p class="env"><span class="lb">측정 환경</span>앱과 MySQL, Redis, Kafka, Elasticsearch를 한 대의 EC2에 Docker Compose로 운영. 앱 2대와 nginx 구성은 부하 테스트를 따로 진행</p>
         <div class="topic">
-          <h3><span class="num">1.</span><span>댓글 알림 처리를 요청에서 분리해 단일 인스턴스 에러율 87%에서 2.3%, RPS 137에서 940으로 개선</span></h3>
+          <h3><span class="num">1.</span><span>댓글 알림 처리를 요청에서 분리해 단일 인스턴스 에러율 <span class="m">87%에서 2.3%</span>, RPS <span class="m">137에서 940으로</span> 개선</span></h3>
           <ul>
             <li><span class="lb">문제:</span> 댓글 저장, 알림 저장, Redis 발행을 한 요청에서 동기 처리, 댓글 API에 가상 유저를 1만 명까지 올린 k6 테스트에서 에러율 87%와 RPS 137</li>
             <li><span class="lb">개선:</span> 알림 저장과 Redis 발행을 커밋 이후 @Async 스레드풀로 분리하고 풀이 차면 알림만 버리는 DiscardPolicy 적용, localhost k6 기준 에러율 87%에서 2.3%, RPS 137에서 940</li>
