@@ -446,7 +446,6 @@
 
     .topic,.sec-head,.edu,header.masthead,.entry-side,.env,dl.meta,.chips,.intro-grid li{break-inside:avoid;page-break-inside:avoid}
     .sec-head,.entry-side,.env{break-after:avoid;page-break-after:avoid}
-    #sec-projects{break-before:page;page-break-before:always}
   }
 </style>
 </head>
@@ -496,7 +495,7 @@
             <li>하루 최대 8만 행을 한 번에 메모리에 올리는 구조, 1GB 힙에서 OOM 위험</li>
             <li><span class="lb">원인:</span> XSSF가 워크북 전체를 힙에 적재, MyBatis 조회도 전체 건수를 한 번에 읽음</li>
             <li><span class="lb">실측(더미 4,000행 다운로드):</span> VmRSS가 대기 712MB에서 1,010MB로 약 298MB 증가, 개선 후 같은 4,000행에서 860MB로 대기 대비 약 148MB 증가</li>
-            <li><span class="lb">판단:</span> 증가분 298MB를 4,000행으로 나누면 행당 약 74.5KB, 8만 행이면 약 6GB로 추정되어 1GB 힙에서는 OOM 위험으로 판단(실측은 4,000행 기준)</li>
+            <li><span class="lb">판단:</span> 같은 비율이면 8만 행에서 약 6GB로 추정되어 1GB 힙에서는 OOM 위험으로 판단</li>
             <li><span class="lb">개선:</span> SXSSF로 100행만 메모리에 유지, 조회는 1만 건 단위로 분할</li>
           </ul>
         </div>
@@ -537,11 +536,9 @@
           <h3><span class="num">1.</span><span>커밋 후 연결 점유 제거로 홀드 p95 <span class="m">3,018ms에서 11~15ms로</span> 개선</span></h3>
           <ul>
             <li><span class="lb">증상:</span> 승격을 초당 50건에서 100건으로 올리자 홀드 p95가 9ms에서 3,018ms로 급증</li>
-            <li><span class="lb">단서:</span> 앱 CPU와 DB는 한가한데 커넥션 풀 20개가 모두 사용 중</li>
-            <li><span class="lb">원인:</span> AFTER_COMMIT 리스너가 커밋이 끝난 뒤에도 DB 연결을 쥔 채 Redis를 호출</li>
+            <li><span class="lb">원인:</span> 앱 CPU와 DB는 한가한데 커넥션 풀 20개가 모두 사용 중, AFTER_COMMIT 리스너가 커밋 뒤에도 DB 연결을 쥔 채 Redis를 호출</li>
             <li><span class="lb">개선:</span> 리스너를 없애고 트랜잭션이 끝난 뒤 Redis 동기화를 직접 호출</li>
             <li><span class="lb">검증:</span> 리스너를 붙인 빌드와 뗀 빌드에 같은 요청을 넣어 연결 반납 시점을 비교, Hikari 대기 0 확인</li>
-            <li><span class="lb">테스트:</span> 이 대조군 통합 테스트를 AI 도움을 받아 작성, 기대대로 돌지 않던 에러 로그를 하나씩 짚어 해결</li>
           </ul>
         </div>
         <div class="topic">
@@ -567,11 +564,9 @@
           <h3><span class="num">4.</span><span>실패 응답까지 재생되는 결제 멱등키를 시도별 키로 바꿔 재시도를 새 요청으로 처리</span></h3>
           <ul>
             <li><span class="lb">의심:</span> 승인 멱등키를 예약당 하나로 고정하면 거절 후 재시도가 첫 거절 응답을 그대로 재수신</li>
-            <li><span class="lb">단위 테스트 한계:</span> mockk 게이트웨이 테스트로는 잡히지 않아 실제 Toss 호출로 확인</li>
-            <li><span class="lb">확인:</span> 토스 문서상 멱등키는 첫 요청일부터 15일 유효하고 오류 응답도 재생, 실제 호출에서 4xx와 5xx 모두 같은 키로 재요청하면 같은 응답이 돌아옴</li>
+            <li><span class="lb">확인:</span> mockk 테스트로는 잡히지 않아 실제 Toss로 호출, 4xx와 5xx 모두 같은 키로 재요청하면 같은 응답이 돌아옴</li>
             <li><span class="lb">개선:</span> 응답이 돌아온 실패마다 승인 키를 시도 횟수로 바꿔 재시도가 새 요청으로 처리되게 변경</li>
             <li><span class="lb">안전장치:</span> 이미 승인된 결제는 새 키로도 구분되는 에러가 돌아와 조회로 판정</li>
-            <li><span class="lb">타임아웃:</span> 재시도가 끊긴 결제는 대기 상태로 다시 열어 회수 스케줄러가 확인</li>
           </ul>
         </div>
       </div>
@@ -611,8 +606,6 @@
             <li><span class="lb">선택:</span> LIKE는 두 표기를 같은 단어로 볼 수 없어 nori 형태소 분석에 동의어 필터를 더한 Elasticsearch 도입</li>
             <li><span class="lb">적용:</span> 스프링, 리액트, 파이썬 등 기술명 8묶음을 동의어로 등록, 색인과 검색에 같은 분석기 사용</li>
             <li><span class="lb">검증:</span> 영문 검색어로 한글 제목의 글이 조회되는 테스트 작성</li>
-            <li><span class="lb">격리:</span> 서킷브레이커로 검색 장애 시 빈 결과를 돌려줘 서비스 전체로 번지지 않게 처리</li>
-            <li><span class="lb">부하:</span> 1,000 VU 급증 부하에서 p95 170ms, HTTP 500 0건</li>
           </ul>
         </div>
       </div>
@@ -664,18 +657,10 @@
     </div>
   </div>
 
-  <div class="sec-head"><h2>AI 활용 경험</h2></div>
-  <ul class="ai-grid">
-    <li><span class="k">테스트</span><p class="v">테스트를 먼저 작성하고 Ticket Rush 연결 반납 시점 비교 통합 테스트는 AI와 함께 작성, 기대와 다르게 돌던 에러 로그를 하나씩 짚어 해결</p></li>
-    <li><span class="k">규약</span><p class="v">백엔드 규약, 동시성 리뷰, 테스트 규약을 Skill로 고정해 세션이 바뀌어도 같은 기준 유지</p></li>
-    <li><span class="k">검증</span><p class="v">모든 프로젝트에서 코드 리뷰 Skill로 AI가 쓴 코드를 반영 전에 검토하고 성능 수치는 실측으로 재확인</p></li>
-  </ul>
-
   <div class="sec-head"><h2>수상 및 기타</h2></div>
   <ul class="awards">
     <li><span class="t"><b>해커톤 대상</b>, BetaLab, 테스터와 개발자 매칭 플랫폼, 8인 팀(기획 1, 디자인 1, FE 3, BE 3)</span><span class="d">2025.08</span></li>
     <li><span class="t"><b>해커톤 2등</b>, RE:BORN, AI 기반 유기동물 매칭 플랫폼, 6인 팀(FE 3, BE 3)</span><span class="d">2025.11</span></li>
-    <li><span class="t"><b>모각작 서비스 운영 중</b></span><span class="d"></span></li>
     <li><span class="t"><b>정보처리기사</b>, 자격증</span><span class="d">2023.09</span></li>
     <li><span class="t"><b>컴퓨터활용능력 2급</b>, 자격증</span><span class="d">2021.02</span></li>
   </ul>
