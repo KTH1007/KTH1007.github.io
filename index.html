@@ -444,7 +444,7 @@
     .awards li{grid-template-columns:1fr auto;gap:6pt}
     .awards .d{font-size:8pt;padding-right:2pt}
 
-    .topic,.sec-head,.edu,header.masthead,.entry-side,.env,dl.meta,.chips,.intro-grid li{break-inside:avoid;page-break-inside:avoid}
+    .sec-head,.edu,header.masthead,.entry-side,.env,dl.meta,.chips,.intro-grid li{break-inside:avoid;page-break-inside:avoid}
     .sec-head,.entry-side,.env{break-after:avoid;page-break-after:avoid}
   }
 </style>
@@ -490,7 +490,7 @@
       </div>
       <div class="entry-main">
         <div class="topic">
-          <h3><span class="num">1.</span><span>엑셀 다운로드 청크 적재 전환으로 더미 4,000행 VmRSS <span class="m">1,010MB에서 860MB로</span> 감소</span></h3>
+          <h3><span class="num">1.</span><span>엑셀 다운로드 청크 적재 전환으로 더미 4,000행 메모리 증가분 <span class="m">약 298MB에서 148MB로</span> 감소</span></h3>
           <ul>
             <li>하루 최대 8만 행을 한 번에 메모리에 올리는 구조, 1GB 힙에서 OOM 위험</li>
             <li><span class="lb">원인:</span> XSSF가 워크북 전체를 힙에 적재, MyBatis 조회도 전체 건수를 한 번에 읽음</li>
@@ -621,7 +621,7 @@
         <dl class="meta">
           <div><dt>기간</dt><dd>2026.02 ~ 2026.06</dd></div>
           <div><dt>인원</dt><dd>9인 (기획 1, 디자인 2, FE 3, BE 3), 사용자 70명</dd></div>
-          <div><dt>담당</dt><dd>백엔드 개발자, 운영 장애 대응과 API 개발, 쿼리 수정</dd></div>
+          <div><dt>담당</dt><dd>백엔드 개발, 운영 장애 대응</dd></div>
           <div><dt>링크</dt><dd><a href="https://github.com/mogakjak/mogakjak-be" target="_blank" rel="noopener"><span class="nb">github.com/</span><wbr><span class="nb">mogakjak/</span><wbr><span class="nb">mogakjak-be</span></a><a href="https://www.mogakjak.com/" target="_blank" rel="noopener">www.mogakjak.com</a></dd></div>
         </dl>
         <ul class="chips">
@@ -629,7 +629,6 @@
         </ul>
       </div>
       <div class="entry-main">
-        <p class="env"><span class="lb">기술 구성</span>실시간 상태 공유는 WebSocket(STOMP), 인증은 Spring Security와 JWT, 데이터는 MySQL과 Spring Data JPA</p>
         <div class="topic">
           <h3><span class="num">1.</span><span>운영 중 서버 다운을 디스크 포화로 진단해 복구하고 컨테이너 로그 상한으로 재발 방지</span></h3>
           <ul>
