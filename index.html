@@ -466,7 +466,7 @@
   <div class="sec-head"><h2>소개</h2></div>
   <ul class="intro-grid">
     <li><span class="k">원인 파악</span><p class="v">지표만으로 원인을 알 수 없을 때는 같은 조건의 대조군으로 비교</p></li>
-    <li><span class="k">기술 선택</span><p class="v">내주는 것과 얻는 것의 교환으로 판단. 통계 화면은 최대 1시간 지연 반영을 받아들이고 조회 비용을 데이터 양과 분리, 커넥션 풀은 증설 대신 점유 시간 단축</p></li>
+    <li><span class="k">기술 선택</span><p class="v">내주는 것과 얻는 것의 교환으로 판단. 통계 조회는 최대 1시간 지연 반영을 받아들이고 조회 비용을 데이터 양과 분리, 커넥션 풀은 증설 대신 점유 시간 단축</p></li>
     <li><span class="k">정합성 기준</span><p class="v">동시에 들어오는 요청의 최종 판정은 DB. Redis 선점은 1차 필터, 확정은 조건부 UPDATE와 유니크 인덱스로 이중 판매 차단</p></li>
     <li><span class="k">AI 활용</span><p class="v">테스트 작성과 에러 로그 원인 추적에 활용하고 규약은 Skill로 고정. 반영 전 코드 리뷰와 실제 측정으로 확인</p></li>
     <li><span class="k">팀 작업</span><p class="v">ARTIPICK 해커톤에서 백엔드 팀장으로 공통 응답과 예외 처리 형식을 표준화하고 정기 코드 리뷰 진행</p></li>
@@ -479,13 +479,13 @@
       <div class="entry-side">
         <h2 class="entry-title">라피치</h2>
         <p class="entry-sub">풀스택 개발 인턴 (ARS 관리 회사)</p>
-        <p class="entry-desc">ARS 관리 회사에서 상담원이 실제로 쓰는 상담 내역 다운로드와 통계 화면을 맡았습니다. 성능 수치는 더미 데이터로 측정했습니다.</p>
+        <p class="entry-desc">ARS 관리 회사에서 상담원이 실제로 쓰는 상담 내역 다운로드와 통계 조회의 백엔드를 맡았습니다. 성능 수치는 더미 데이터로 측정했습니다.</p>
         <dl class="meta">
           <div><dt>기간</dt><dd>2026.04.28 ~ 2026.08.27</dd></div>
-          <div><dt>담당</dt><dd>풀스택 개발 인턴, 상담 내역 엑셀 다운로드와 통계 화면</dd></div>
+          <div><dt>담당</dt><dd>풀스택 개발 인턴, 상담 내역 엑셀 다운로드와 통계 조회 백엔드</dd></div>
         </dl>
         <ul class="chips">
-          <li>Java</li><li>Spring Boot</li><li>MyBatis</li><li>TypeScript</li><li>React</li><li>Docker</li>
+          <li>Java</li><li>Spring Boot</li><li>Docker</li>
         </ul>
       </div>
       <div class="entry-main">
@@ -493,7 +493,7 @@
           <h3><span class="num">1.</span><span>엑셀 다운로드 청크 적재 전환으로 더미 4,000행 메모리 증가분 <span class="m">약 298MB에서 148MB로</span> 감소</span></h3>
           <ul>
             <li>하루 최대 8만 행을 한 번에 메모리에 올리는 구조, 1GB 힙에서 OOM 위험</li>
-            <li><span class="lb">원인:</span> XSSF가 워크북 전체를 힙에 적재, MyBatis 조회도 전체 건수를 한 번에 읽음</li>
+            <li><span class="lb">원인:</span> XSSF가 워크북 전체를 힙에 적재, DB 조회도 전체 건수를 한 번에 읽음</li>
             <li><span class="lb">실측(더미 4,000행 다운로드):</span> VmRSS가 대기 712MB에서 1,010MB로 약 298MB 증가, 개선 후 같은 4,000행에서 860MB로 대기 대비 약 148MB 증가</li>
             <li><span class="lb">판단:</span> 같은 비율이면 8만 행에서 약 6GB로 추정되어 1GB 힙에서는 OOM 위험으로 판단</li>
             <li><span class="lb">개선:</span> SXSSF로 100행만 메모리에 유지, 조회는 1만 건 단위로 분할</li>
@@ -531,7 +531,7 @@
         </ul>
       </div>
       <div class="entry-main">
-        <p class="env"><span class="lb">측정 환경</span>맥 한 대의 Docker Compose, k6 부하, 가짜 PG. 목표는 대기자 50만 명에 승격 초당 100명</p>
+        <p class="env"><span class="lb">측정 환경</span>로컬 환경(CPU 10코어)의 Docker Compose, k6 부하, 가짜 PG. 목표는 대기자 50만 명에 승격 초당 100명</p>
         <div class="topic">
           <h3><span class="num">1.</span><span>커밋 후 연결 점유 제거로 홀드 p95 <span class="m">3,018ms에서 11~15ms로</span> 개선</span></h3>
           <ul>
@@ -620,7 +620,7 @@
         <p class="entry-desc">친구들과 집중과 휴식 상태를 실시간으로 공유하고 그룹 타이머로 함께 몰입하는 서비스입니다.</p>
         <dl class="meta">
           <div><dt>기간</dt><dd>2026.02 ~ 2026.06</dd></div>
-          <div><dt>인원</dt><dd>9인 (기획 1, 디자인 2, FE 3, BE 3), 사용자 70명</dd></div>
+          <div><dt>인원</dt><dd>9인 (기획 1, 디자인 2, FE 3, BE 3), 가입자 70명</dd></div>
           <div><dt>담당</dt><dd>백엔드 개발, 운영 장애 대응</dd></div>
           <div><dt>링크</dt><dd><a href="https://github.com/mogakjak/mogakjak-be" target="_blank" rel="noopener"><span class="nb">github.com/</span><wbr><span class="nb">mogakjak/</span><wbr><span class="nb">mogakjak-be</span></a><a href="https://www.mogakjak.com/" target="_blank" rel="noopener">www.mogakjak.com</a></dd></div>
         </dl>
@@ -632,10 +632,23 @@
         <div class="topic">
           <h3><span class="num">1.</span><span>운영 중 서버 다운을 디스크 포화로 진단해 복구하고 컨테이너 로그 상한으로 재발 방지</span></h3>
           <ul>
-            <li><span class="lb">증상:</span> 운영 중 서버가 내려감, 로그 확인 결과 디스크 포화</li>
+            <li><span class="lb">진단:</span> 사이트 접속이 안 되는 것을 보고 로그를 확인해 디스크 포화를 찾음</li>
             <li><span class="lb">원인:</span> 컨테이너 로그에 크기 제한이 없어 계속 누적</li>
             <li><span class="lb">복구:</span> 오래된 로그를 지워 서비스 정상화</li>
-            <li><span class="lb">재발 방지:</span> 컨테이너별 로그 크기와 날짜 상한 설정</li>
+            <li><span class="lb">재발 방지:</span> 컨테이너별 로그 보관 기간과 용량 상한 설정 (7일, 5GB)</li>
+          </ul>
+        </div>
+        <div class="topic">
+          <h3><span class="num">2.</span><span>초대 후보 조회 500 에러를 JPQL 정렬 조건 수정으로 해결</span></h3>
+          <ul>
+            <li><span class="lb">원인:</span> DISTINCT 조회에 조회 목록 밖 컬럼으로 정렬하는 조건이 섞여 쿼리 실패</li>
+            <li><span class="lb">해결:</span> 정렬 조건을 고쳐 초대 후보 조회 정상화</li>
+          </ul>
+        </div>
+        <div class="topic">
+          <h3><span class="num">3.</span><span>타이머 탭 순서 조회와 변경 API 개발</span></h3>
+          <ul>
+            <li><span class="lb">검증:</span> 모든 타이머 모드가 빠짐없이 들어왔는지 확인</li>
           </ul>
         </div>
       </div>
