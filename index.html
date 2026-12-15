@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김태헌 | 신입 백엔드 개발자 이력서</title>
-<meta name="description" content="김태헌 신입 백엔드 개발자 이력서. 라피치 인턴, Ticket Rush, Study-Recruit, 모각작 프로젝트.">
+<meta name="description" content="김태헌 신입 백엔드 개발자 이력서. 라피치 인턴, Ticket Rush, 모각작 운영, Study-Recruit.">
 <link rel="stylesheet" href="fonts/pretendard/pretendard-subset.css">
 <style>
   :root{
@@ -455,7 +455,7 @@
   <header class="masthead">
     <a class="pdf-btn" href="resume.pdf" download="김태헌 이력서.pdf">PDF 다운로드</a>
     <h1 class="name">김태헌</h1>
-    <p class="role">신입 백엔드 개발자 | Java, Kotlin, Spring Boot</p>
+    <p class="role">신입 백엔드 개발자 | Java, Spring Boot, JPA</p>
     <ul class="contact">
       <li><a href="mailto:rlaxogjs2684@gmail.com">rlaxogjs2684@gmail.com</a></li>
       <li><a href="tel:+821022122684">010-2212-2684</a></li>
@@ -463,13 +463,22 @@
     </ul>
   </header>
 
-  <div class="sec-head"><h2>소개</h2></div>
+  <div class="sec-head"><h2>요약</h2></div>
+  <div class="topic summary">
+    <ul>
+      <li>지표만으로 원인이 보이지 않을 때 같은 조건의 대조군으로 비교해 원인을 찾습니다.</li>
+      <li>기술은 내주는 것과 얻는 것을 따져 고릅니다.</li>
+      <li>동시에 들어오는 요청의 최종 판정은 DB에 두어 정합성을 지킵니다.</li>
+      <li>라피치에서 상담원이 쓰는 관리 페이지의 백엔드 기능을 4개월간 개발했고 가입자 70명인 모각작에서 서버 장애를 복구했습니다.</li>
+    </ul>
+  </div>
+
+  <div class="sec-head"><h2>기술</h2></div>
   <ul class="intro-grid">
-    <li><span class="k">원인 파악</span><p class="v">지표만으로 원인을 알 수 없을 때는 같은 조건의 대조군으로 비교</p></li>
-    <li><span class="k">기술 선택</span><p class="v">내주는 것과 얻는 것의 교환으로 판단. 통계 조회는 최대 1시간 지연 반영을 받아들이고 조회 비용을 데이터 양과 분리, 커넥션 풀은 증설 대신 점유 시간 단축</p></li>
-    <li><span class="k">정합성 기준</span><p class="v">동시에 들어오는 요청의 최종 판정은 DB. Redis 선점은 1차 필터, 확정은 조건부 UPDATE와 유니크 인덱스로 이중 판매 차단</p></li>
-    <li><span class="k">AI 활용</span><p class="v">테스트 작성과 에러 로그 원인 추적에 활용하고 규약은 Skill로 고정. 반영 전 코드 리뷰와 실제 측정으로 확인</p></li>
-    <li><span class="k">팀 작업</span><p class="v">ARTIPICK 해커톤에서 백엔드 팀장으로 공통 응답과 예외 처리 형식을 표준화하고 정기 코드 리뷰 진행</p></li>
+    <li><span class="k">백엔드</span><p class="v">Java, Kotlin, Spring Boot, Spring Data JPA</p></li>
+    <li><span class="k">데이터</span><p class="v">MySQL, PostgreSQL, Redis, Elasticsearch, Kafka</p></li>
+    <li><span class="k">인프라와 검증</span><p class="v">Docker, AWS EC2, nginx, k6, Prometheus, Grafana</p></li>
+    <li><span class="k">AI 활용</span><p class="v">테스트 작성과 에러 로그 원인 추적에 쓰고 규약은 Skill로 고정, 반영 전 코드 리뷰와 실제 측정으로 확인</p></li>
   </ul>
 
   <div class="sec-head"><h2>경력</h2></div>
@@ -478,11 +487,10 @@
     <div class="entry-grid">
       <div class="entry-side">
         <h2 class="entry-title">라피치</h2>
-        <p class="entry-sub">풀스택 개발 인턴 (ARS 관리 회사)</p>
-        <p class="entry-desc">ARS 관리 회사에서 상담원이 실제로 쓰는 상담 내역 다운로드와 통계 조회의 백엔드를 맡았습니다. 성능 수치는 더미 데이터로 측정했습니다.</p>
+        <p class="entry-sub">풀스택 개발 인턴 (ARS 관리 회사, 개발3팀)</p>
+        <p class="entry-desc">상담원이 실제로 쓰는 인바운드 관리 페이지에서 상담 내역 엑셀 다운로드와 통계 조회의 백엔드를 맡았습니다.</p>
         <dl class="meta">
           <div><dt>기간</dt><dd>2026.04.28 ~ 2026.08.27</dd></div>
-          <div><dt>담당</dt><dd>풀스택 개발 인턴, 상담 내역 엑셀 다운로드와 통계 조회 백엔드</dd></div>
         </dl>
         <ul class="chips">
           <li>Java</li><li>Spring Boot</li><li>Docker</li>
@@ -490,36 +498,34 @@
       </div>
       <div class="entry-main">
         <div class="topic">
-          <h3><span class="num">1.</span><span>엑셀 다운로드 청크 적재 전환으로 더미 4,000행 메모리 증가분 <span class="m">약 298MB에서 148MB로</span> 감소</span></h3>
+          <h3><span class="num">1.</span><span>상담 내역 엑셀 다운로드의 OOM 위험을 측정으로 확인하고 청크 적재로 메모리 증가분을 절반으로 감소 <span class="m">(298MB -&gt; 148MB, 더미 4,000행 VmRSS 기준)</span></span></h3>
           <ul>
-            <li>하루 최대 8만 행을 한 번에 메모리에 올리는 구조, 1GB 힙에서 OOM 위험</li>
-            <li><span class="lb">원인:</span> XSSF가 워크북 전체를 힙에 적재, DB 조회도 전체 건수를 한 번에 읽음</li>
-            <li><span class="lb">실측(더미 4,000행 다운로드):</span> VmRSS가 대기 712MB에서 1,010MB로 약 298MB 증가, 개선 후 같은 4,000행에서 860MB로 대기 대비 약 148MB 증가</li>
-            <li><span class="lb">판단:</span> 같은 비율이면 8만 행에서 약 6GB로 추정되어 1GB 힙에서는 OOM 위험으로 판단</li>
-            <li><span class="lb">개선:</span> SXSSF로 100행만 메모리에 유지, 조회는 1만 건 단위로 분할</li>
+            <li><span class="lb">문제:</span> 하루 최대 8만 행을 한 번에 메모리에 올리는 구조라 1GB 힙에서 OOM 위험</li>
+            <li><span class="lb">원인:</span> XSSF가 워크북 전체를 힙에 올리고 DB 조회도 전체 건수를 한 번에 읽음</li>
+            <li><span class="lb">판단:</span> 4,000행 증가분을 같은 비율로 늘리면 8만 행에서 약 6GB로 추정되어 구조 변경을 결정</li>
+            <li><span class="lb">개선:</span> SXSSF로 100행만 메모리에 유지하고 조회는 1만 건 단위로 분할</li>
           </ul>
         </div>
         <div class="topic">
-          <h3><span class="num">2.</span><span>통계 조회 집계 테이블과 복합 인덱스로 스캔 행 <span class="m">3,939에서 14로</span> 단축</span></h3>
+          <h3><span class="num">2.</span><span>필터 조합마다 조인하던 통계 조회를 집계 테이블로 바꿔 스캔 행 <span class="m">3,939 -&gt; 14</span> (더미 데이터, EXPLAIN ANALYZE 기준)</span></h3>
           <ul>
-            <li>필터 조합마다 여러 테이블을 조인해 집계, 원본이 일 단위로 쌓여 조회 비용이 함께 증가</li>
-            <li>Redis 캐시는 키가 매번 달라 히트율이 낮다고 보고 후보에서 배제</li>
-            <li>최대 1시간 지연 반영을 받아들이고, 1시간 주기 스케줄러가 갱신하는 집계 테이블 도입</li>
-            <li>EXPLAIN ANALYZE와 IGNORE INDEX 대조군으로 카디널리티와 인덱스 사용 순서를 확인하고, 더미 데이터로 스캔 행 수를 비교</li>
+            <li><span class="lb">문제:</span> 필터 조합마다 여러 테이블을 조인해 집계했고 원본이 일 단위로 쌓여 조회 비용이 함께 증가</li>
+            <li><span class="lb">판단:</span> 캐시 키가 매번 달라 Redis 캐시는 히트율이 낮다고 보고 제외, 최대 1시간 지연 반영을 받아들이고 1시간 주기 스케줄러가 갱신하는 집계 테이블 도입</li>
+            <li><span class="lb">검증:</span> IGNORE INDEX 대조군으로 카디널리티와 복합 인덱스 컬럼 순서를 확인</li>
           </ul>
         </div>
       </div>
     </div>
   </article>
 
-  <div class="sec-head" id="sec-projects"><h2>프로젝트</h2></div>
+  <div class="sec-head" id="sec-projects"><h2>대표 프로젝트</h2></div>
 
   <article class="entry">
     <div class="entry-grid">
       <div class="entry-side">
         <h2 class="entry-title">Ticket Rush</h2>
         <p class="entry-sub">콘서트 티켓 예매 시스템</p>
-        <p class="entry-desc">콘서트 예매 시스템입니다. 오픈런에 몰리는 트래픽을 Redis 대기열로 흡수하고, 좌석과 결제의 정합성은 DB가 최종 판정하게 했습니다.</p>
+        <p class="entry-desc">오픈런 트래픽은 Redis 대기열로 흡수하고 좌석과 결제의 정합성은 DB가 최종 판정하게 만든 예매 시스템입니다. 목표는 대기자 50만 명에 승격 초당 100명이고 수치는 로컬 환경(CPU 10코어)의 Docker Compose와 k6, 가짜 PG로 측정했습니다.</p>
         <dl class="meta">
           <div><dt>기간</dt><dd>2026.08 ~ 2026.11</dd></div>
           <div><dt>인원</dt><dd>1인</dd></div>
@@ -531,98 +537,54 @@
         </ul>
       </div>
       <div class="entry-main">
-        <p class="env"><span class="lb">측정 환경</span>로컬 환경(CPU 10코어)의 Docker Compose, k6 부하, 가짜 PG. 목표는 대기자 50만 명에 승격 초당 100명</p>
         <div class="topic">
-          <h3><span class="num">1.</span><span>커밋 후 연결 점유 제거로 홀드 p95 <span class="m">3,018ms에서 11~15ms로</span> 개선</span></h3>
+          <h3><span class="num">1.</span><span>커밋 뒤에도 DB 연결을 쥐던 리스너를 걷어내 홀드 p95 <span class="m">3,018ms -&gt; 11~15ms</span> (승격 초당 100건)</span></h3>
           <ul>
-            <li><span class="lb">증상:</span> 승격을 초당 50건에서 100건으로 올리자 홀드 p95가 9ms에서 3,018ms로 급증</li>
-            <li><span class="lb">원인:</span> 앱 CPU와 DB는 한가한데 커넥션 풀 20개가 모두 사용 중, AFTER_COMMIT 리스너가 커밋 뒤에도 DB 연결을 쥔 채 Redis를 호출</li>
-            <li><span class="lb">개선:</span> 리스너를 없애고 트랜잭션이 끝난 뒤 Redis 동기화를 직접 호출</li>
-            <li><span class="lb">검증:</span> 리스너를 붙인 빌드와 뗀 빌드에 같은 요청을 넣어 연결 반납 시점을 비교, Hikari 대기 0 확인</li>
+            <li><span class="lb">원인:</span> 앱 CPU와 DB는 한가한데 커넥션 풀 20개가 모두 사용 중이었고 AFTER_COMMIT 리스너가 연결을 쥔 채 Redis를 호출</li>
+            <li><span class="lb">판단:</span> 풀 증설 대신 점유 시간 단축을 택해 트랜잭션이 끝난 뒤 Redis 동기화를 직접 호출</li>
+            <li><span class="lb">검증:</span> 리스너를 붙인 빌드와 뗀 빌드에 같은 요청을 넣어 연결 반납 시점을 비교하고 Hikari 대기 0 확인</li>
           </ul>
         </div>
         <div class="topic">
-          <h3><span class="num">2.</span><span>순번 비례 조회 간격으로 조회 요청 <span class="m">약 10배 감소</span>, 홀드 성공률 <span class="m">3%에서 99.8%로</span> 개선</span></h3>
+          <h3><span class="num">2.</span><span>순번 조회 간격을 순번에 비례하게 바꿔 조회 요청 <span class="m">약 10배 감소</span>, 홀드 성공률 <span class="m">3% -&gt; 99.8%</span></span></h3>
           <ul>
-            <li><span class="lb">문제:</span> 15초 고정 간격이면 대기자 50만 명이 초당 약 3.3만, 홀드 성공률 3%</li>
-            <li><span class="lb">개선:</span> 서버가 다음 조회 시점을 알려 주게 바꿔 같은 기준 초당 약 3,158건으로 계산</li>
-            <li><span class="lb">검증:</span> 요청률로 재현한 조회 부하에 홀드 초당 100건을 30초 넣어 성공 3%에서 99.8%, p95는 개선 전 10초 시간 초과(상한)에서 177ms로 단축</li>
-            <li><span class="lb">기준:</span> 100위 안은 2초, 그 밖은 앞까지 걸리는 시간의 1/4로 15초에서 5분 사이</li>
+            <li><span class="lb">문제:</span> 15초 고정 간격이면 대기자 50만 명이 초당 약 3.3만 건을 보내 홀드 성공률이 3%</li>
+            <li><span class="lb">개선:</span> 서버가 다음 조회 시점을 알려 주게 바꿔 같은 기준 초당 약 3,158건(계산값). 100위 안은 2초, 그 밖은 앞까지 걸리는 시간의 1/4을 15초에서 5분 사이로 적용</li>
+            <li><span class="lb">검증:</span> 요청률로 재현한 조회 부하에 홀드 초당 100건을 30초 넣어 p95가 10초 시간 초과에서 177ms로 단축</li>
           </ul>
         </div>
         <div class="topic">
-          <h3><span class="num">3.</span><span>좌석 선점 정합성을 DB 최종 판정으로 구성해 <span class="m">이중 판매 차단</span></span></h3>
+          <h3><span class="num">3.</span><span>좌석 판정을 DB 조건부 UPDATE 한 문장에 맡겨 <span class="m">이중 판매 차단</span></span></h3>
           <ul>
-            <li><span class="lb">1차 필터:</span> Redis Lua의 SET NX PX로 이미 잡힌 좌석 요청이 DB 연결을 붙잡지 않게 차단</li>
-            <li><span class="lb">확정:</span> 대기열을 통과한 요청만 DB에서 AVAILABLE 조건부 UPDATE로 확정, 영향 행이 0이면 409 응답</li>
-            <li><span class="lb">선택:</span> 조회 뒤 갱신하는 두 단계 대신 조건부 UPDATE 한 문장으로 판정해 확인과 갱신 사이의 경합 구간을 없앰</li>
-            <li><span class="lb">보완:</span> Redis 키가 TTL 만료나 응답 유실로 어긋나도 DB 판정이 남아 이중 판매 없음</li>
-            <li><span class="lb">검증:</span> 같은 좌석에 5개 스레드가 동시에 요청하는 통합 테스트를 5회 반복해 매번 성공 1건, 나머지 4건은 이미 홀드된 좌석 예외로 확인, e2e로도 이중 판매 미발생 확인</li>
+            <li><span class="lb">설계:</span> Redis Lua SET NX PX는 이미 잡힌 좌석 요청이 DB 연결을 붙잡지 않게 거르는 1차 필터로만 쓰고 확정은 AVAILABLE 조건부 UPDATE, 영향 행이 0이면 409</li>
+            <li><span class="lb">이유:</span> 조회 뒤 갱신하는 두 단계를 한 문장으로 줄여 경합 구간을 없애고 Redis 키가 TTL 만료나 응답 유실로 어긋나도 DB 판정이 남게 함</li>
+            <li><span class="lb">검증:</span> 같은 좌석에 5개 스레드가 동시에 요청하는 통합 테스트를 5회 반복해 매번 성공 1건, e2e에서도 이중 판매 없음</li>
           </ul>
         </div>
         <div class="topic">
-          <h3><span class="num">4.</span><span>실패 응답까지 재생되는 결제 멱등키를 시도별 키로 바꿔 재시도를 새 요청으로 처리</span></h3>
+          <h3><span class="num">4.</span><span>실패 응답까지 재생되는 결제 멱등키를 실제 Toss 호출로 확인하고 실패 시도별 키로 교체</span></h3>
           <ul>
-            <li><span class="lb">의심:</span> 승인 멱등키를 예약당 하나로 고정하면 거절 후 재시도가 첫 거절 응답을 그대로 재수신</li>
-            <li><span class="lb">확인:</span> mockk 테스트로는 잡히지 않아 실제 Toss로 호출, 4xx와 5xx 모두 같은 키로 재요청하면 같은 응답이 돌아옴</li>
-            <li><span class="lb">개선:</span> 응답이 돌아온 실패마다 승인 키를 시도 횟수로 바꿔 재시도가 새 요청으로 처리되게 변경</li>
-            <li><span class="lb">안전장치:</span> 이미 승인된 결제는 새 키로도 구분되는 에러가 돌아와 조회로 판정</li>
+            <li><span class="lb">확인:</span> mockk 테스트로는 잡히지 않아 실제로 호출했고 4xx와 5xx 모두 같은 키로 재요청하면 첫 응답이 그대로 돌아옴</li>
+            <li><span class="lb">개선:</span> 응답이 돌아온 실패마다 승인 키를 시도 횟수로 바꾸고 이미 승인된 결제는 새 키로 받는 구분된 에러를 조회로 판정</li>
           </ul>
         </div>
       </div>
     </div>
   </article>
 
-  <article class="entry">
-    <div class="entry-grid">
-      <div class="entry-side">
-        <h2 class="entry-title">Study-Recruit</h2>
-        <p class="entry-sub">스터디 모집 플랫폼</p>
-        <p class="entry-desc">스터디 모집과 지원, 승인, 댓글과 알림까지 혼자 만든 플랫폼입니다. 앱서버 2대와 nginx로 올린 EC2 환경의 500 가상 유저 부하에서 에러율 0.01%, p95 277ms를 확인했습니다.</p>
-        <dl class="meta">
-          <div><dt>기간</dt><dd>2026.03 ~ 2026.07</dd></div>
-          <div><dt>인원</dt><dd>1인</dd></div>
-          <div><dt>담당</dt><dd>단독 개발, 배포와 부하 테스트까지 직접 진행</dd></div>
-          <div><dt>링크</dt><dd><a href="https://github.com/KTH1007/study-recruit-platform" target="_blank" rel="noopener"><span class="nb">github.com/</span><wbr><span class="nb">KTH1007/</span><wbr><span class="nb">study-recruit-platform</span></a></dd></div>
-        </dl>
-        <ul class="chips">
-          <li>Kotlin</li><li>Spring Boot</li><li>Kafka</li><li>Redis</li><li>Elasticsearch</li><li>MySQL</li><li>Docker</li>
-        </ul>
-      </div>
-      <div class="entry-main">
-        <p class="env"><span class="lb">운영 환경</span>앱과 MySQL, Redis, Kafka, Elasticsearch를 한 대의 EC2에 Docker Compose로 운영. 앱 2대와 nginx 구성은 부하 테스트를 따로 진행</p>
-        <div class="topic">
-          <h3><span class="num">1.</span><span>댓글 알림 처리를 요청에서 분리해 단일 인스턴스 에러율 <span class="m">87%에서 2.3%</span>, RPS <span class="m">137에서 940으로</span> 개선</span></h3>
-          <ul>
-            <li><span class="lb">문제:</span> 댓글 저장, 알림 저장, Redis 발행을 한 요청에서 동기 처리, 측정은 댓글 API에 가상 유저를 1만 명까지 올린 k6 테스트</li>
-            <li><span class="lb">개선:</span> 알림 저장과 Redis 발행을 커밋 이후 @Async 스레드풀로 분리하고 풀이 차면 알림만 버리는 DiscardPolicy 적용, 측정은 localhost k6 기준</li>
-            <li><span class="lb">이후:</span> Redis Pub/Sub만으로는 재시작 때 발행한 알림이 사라져 Kafka(acks all, 수동 오프셋 커밋)로 알림 이벤트를 남겨 장애 뒤에도 다시 처리할 수 있게 함</li>
-          </ul>
-        </div>
-        <div class="topic">
-          <h3><span class="num">2.</span><span>java와 자바 검색 결과 불일치를 nori와 동의어 필터 기반 Elasticsearch 도입으로 해결</span></h3>
-          <ul>
-            <li><span class="lb">문제:</span> java로 검색하면 자바로 쓴 글이 빠지고 자바로 검색하면 Java로 쓴 글이 빠져, 같은 스터디도 검색어에 따라 결과가 달라지는 불편</li>
-            <li><span class="lb">선택:</span> LIKE는 두 표기를 같은 단어로 볼 수 없어 nori 형태소 분석에 동의어 필터를 더한 Elasticsearch 도입</li>
-            <li><span class="lb">적용:</span> 스프링, 리액트, 파이썬 등 기술명 8묶음을 동의어로 등록, 색인과 검색에 같은 분석기 사용</li>
-            <li><span class="lb">검증:</span> 영문 검색어로 한글 제목의 글이 조회되는 테스트 작성</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </article>
+  <div class="sec-head"><h2>운영 경험</h2></div>
 
   <article class="entry" id="entry-mogak">
     <div class="entry-grid">
       <div class="entry-side">
         <h2 class="entry-title">모각작</h2>
         <p class="entry-sub">몰입 공간 공유 서비스</p>
-        <p class="entry-desc">친구들과 집중과 휴식 상태를 실시간으로 공유하고 그룹 타이머로 함께 몰입하는 서비스입니다.</p>
+        <p class="entry-desc">친구들과 집중과 휴식 상태를 실시간으로 공유하고 그룹 타이머로 함께 몰입하는 서비스입니다. 가입자 70명이 쓰는 동안 백엔드 개발과 운영 장애 대응을 맡았습니다.</p>
         <dl class="meta">
           <div><dt>기간</dt><dd>2026.02 ~ 2026.06</dd></div>
-          <div><dt>인원</dt><dd>9인 (기획 1, 디자인 2, FE 3, BE 3), 가입자 70명</dd></div>
+          <div><dt>인원</dt><dd>9인 (기획 1, 디자인 2, FE 3, BE 3)</dd></div>
           <div><dt>담당</dt><dd>백엔드 개발, 운영 장애 대응</dd></div>
-          <div><dt>링크</dt><dd><a href="https://github.com/mogakjak/mogakjak-be" target="_blank" rel="noopener"><span class="nb">github.com/</span><wbr><span class="nb">mogakjak/</span><wbr><span class="nb">mogakjak-be</span></a><a href="https://www.mogakjak.com/" target="_blank" rel="noopener">www.mogakjak.com</a></dd></div>
+          <div><dt>링크</dt><dd><a href="https://www.mogakjak.com" target="_blank" rel="noopener">www.mogakjak.com</a><a href="https://github.com/mogakjak/mogakjak-be" target="_blank" rel="noopener"><span class="nb">github.com/</span><wbr><span class="nb">mogakjak/</span><wbr><span class="nb">mogakjak-be</span></a></dd></div>
         </dl>
         <ul class="chips">
           <li>Java 21</li><li>Spring Boot</li><li>Spring Data JPA</li><li>Spring Security(JWT)</li><li>MySQL</li><li>Redis</li><li>WebSocket(STOMP)</li><li>Docker</li><li>Prometheus</li><li>Grafana</li><li>Oracle Object Storage</li>
@@ -632,25 +594,37 @@
         <div class="topic">
           <h3><span class="num">1.</span><span>운영 중 서버 다운을 디스크 포화로 진단해 복구하고 컨테이너 로그 상한으로 재발 방지</span></h3>
           <ul>
-            <li><span class="lb">진단:</span> 사이트 접속이 안 되는 것을 보고 로그를 확인해 디스크 포화를 찾음</li>
-            <li><span class="lb">원인:</span> 컨테이너 로그에 크기 제한이 없어 계속 누적</li>
-            <li><span class="lb">복구:</span> 오래된 로그를 지워 서비스 정상화</li>
+            <li><span class="lb">진단:</span> 사이트 접속이 안 되는 것을 보고 로그를 확인해 디스크 포화를 찾음. 크기 제한 없이 쌓인 컨테이너 로그가 원인</li>
+            <li><span class="lb">복구:</span> 오래된 로그를 지워 서비스를 정상화</li>
             <li><span class="lb">재발 방지:</span> 컨테이너별 로그 보관 기간과 용량 상한 설정 (7일, 5GB)</li>
           </ul>
         </div>
         <div class="topic">
-          <h3><span class="num">2.</span><span>초대 후보 조회 500 에러를 JPQL 정렬 조건 수정으로 해결</span></h3>
-          <ul>
-            <li><span class="lb">원인:</span> DISTINCT 조회에 조회 목록 밖 컬럼으로 정렬하는 조건이 섞여 쿼리 실패</li>
-            <li><span class="lb">해결:</span> 정렬 조건을 고쳐 초대 후보 조회 정상화</li>
-          </ul>
+          <h3><span class="num">2.</span><span>초대 후보 조회 500 에러를 DISTINCT 조회와 조회 목록 밖 컬럼 정렬이 섞인 JPQL에서 찾아 정렬 조건을 고쳐 해결</span></h3>
         </div>
         <div class="topic">
-          <h3><span class="num">3.</span><span>타이머 탭 순서 조회와 변경 API 개발</span></h3>
-          <ul>
-            <li><span class="lb">검증:</span> 모든 타이머 모드가 빠짐없이 들어왔는지 확인</li>
-          </ul>
+          <h3><span class="num">3.</span><span>타이머 탭 순서 조회와 변경 API 개발, 모든 타이머 모드가 빠짐없이 들어왔는지 검증</span></h3>
         </div>
+      </div>
+    </div>
+  </article>
+
+  <div class="sec-head"><h2>기타 프로젝트</h2></div>
+
+  <article class="entry">
+    <div class="entry-grid">
+      <div class="entry-side">
+        <h2 class="entry-title">Study-Recruit</h2>
+        <p class="entry-sub">스터디 모집 플랫폼</p>
+        <p class="entry-desc">java와 자바 표기 차이로 검색 결과가 갈리던 문제를 nori와 동의어 필터 기반 Elasticsearch로 해결하고 EC2 앱서버 2대와 nginx 구성에서 500 가상 유저 에러율 0.01%, p95 277ms 확인</p>
+        <dl class="meta">
+          <div><dt>기간</dt><dd>2026.03 ~ 2026.07</dd></div>
+          <div><dt>인원</dt><dd>1인</dd></div>
+          <div><dt>링크</dt><dd><a href="https://github.com/KTH1007/study-recruit-platform" target="_blank" rel="noopener"><span class="nb">github.com/</span><wbr><span class="nb">KTH1007/</span><wbr><span class="nb">study-recruit-platform</span></a></dd></div>
+        </dl>
+        <ul class="chips">
+          <li>Kotlin</li><li>Spring Boot</li><li>Elasticsearch</li><li>Kafka</li>
+        </ul>
       </div>
     </div>
   </article>
@@ -663,17 +637,18 @@
     </div>
     <div class="edu-main">
       <dl>
-        <div><dt>기간</dt><dd>2020.03 ~ 2026.02 졸업 (학사, 대학교 4년제)</dd></div>
+        <div><dt>기간</dt><dd>2020.03 ~ 2026.02 졸업</dd></div>
         <div><dt>학점</dt><dd>4.14 / 4.5</dd></div>
       </dl>
     </div>
   </div>
 
-  <div class="sec-head"><h2>수상 및 기타</h2></div>
+  <div class="sec-head"><h2>수상 및 활동</h2></div>
   <ul class="awards">
-    <li><span class="t"><b>대학 연합 IT 동아리</b>, 멋쟁이사자처럼, 구름톤 유니브 백엔드</span><span class="d">2025.03 ~ 2025.12</span></li>
     <li><span class="t"><b>해커톤 대상</b>, BetaLab, 테스터와 개발자 매칭 플랫폼, 8인 팀(기획 1, 디자인 1, FE 3, BE 3)</span><span class="d">2025.08</span></li>
     <li><span class="t"><b>해커톤 2등</b>, RE:BORN, AI 기반 유기동물 매칭 플랫폼, 6인 팀(FE 3, BE 3)</span><span class="d">2025.11</span></li>
+    <li><span class="t"><b>ARTIPICK 해커톤</b>, 백엔드 팀장으로 공통 응답과 예외 처리 형식을 표준화하고 정기 코드 리뷰 진행</span><span class="d">2025.08</span></li>
+    <li><span class="t"><b>대학 연합 IT 동아리</b>, 멋쟁이사자처럼, 구름톤 유니브 백엔드</span><span class="d">2025.03 ~ 2025.12</span></li>
     <li><span class="t"><b>정보처리기사</b>, 자격증</span><span class="d">2023.09</span></li>
     <li><span class="t"><b>컴퓨터활용능력 2급</b>, 자격증</span><span class="d">2021.02</span></li>
   </ul>

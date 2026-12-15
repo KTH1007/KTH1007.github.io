@@ -8,6 +8,7 @@
     python scripts/build_pdf.py [출력 경로]
 """
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -44,7 +45,10 @@ def main() -> None:
             display_header_footer=False,
         )
         browser.close()
-    print(f"생성: {OUTPUT}")
+    pages = len(re.findall(rb"/Type\s*/Page[^s]", OUTPUT.read_bytes()))
+    print(f"생성: {OUTPUT} ({pages}쪽)")
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::notice title=resume.pdf::A4 {pages}쪽")
 
 
 if __name__ == "__main__":
