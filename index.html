@@ -375,13 +375,13 @@
   }
 
   /* ---------- print / PDF ---------- */
-  @page{size:A4;margin:12mm 12mm 10mm}
+  @page{size:A4;margin:11mm 12mm 9mm}
 
   @media print{
     html,body{background:#fff !important}
     body{
-      font-size:9.6pt;
-      line-height:1.55;
+      font-size:9pt;
+      line-height:1.45;
       text-rendering:geometricPrecision;
       -webkit-print-color-adjust:exact;
       print-color-adjust:exact;
@@ -392,58 +392,51 @@
     }
     .pdf-btn{display:none !important}
     a{color:var(--accent-dark) !important;text-decoration:none}
-
-    header.masthead{padding-bottom:11pt;border-bottom:1.6pt solid #1a1c20}
-    .masthead .name{font-size:24pt}
-    .role{font-size:11pt;margin-top:4pt}
-    .contact{font-size:9pt;margin-top:7pt;gap:0 8pt}
+    header.masthead{padding-bottom:7pt;border-bottom:1.4pt solid #1a1c20}
+    .masthead .name{font-size:20pt}
+    .role{font-size:10pt;margin-top:2pt}
+    .contact{font-size:8.6pt;margin-top:4pt;gap:0 8pt}
     .contact li{gap:8pt}
-
     .sec-head{
-      margin:11pt 0 6pt;
-      padding:0 0 3.4pt;
-      border-bottom:1.4pt solid #1a1c20;
+      margin:8pt 0 4pt;
+      padding:0 0 2.4pt;
+      border-bottom:1.2pt solid #1a1c20;
     }
-    .sec-head h2{font-size:11.5pt}
-
-    .intro-grid li{grid-template-columns:64pt 1fr;gap:8pt;padding:4.6pt 0;font-size:9.6pt;line-height:1.58}
+    .sec-head h2{font-size:10.5pt}
+    .intro-grid li{grid-template-columns:64pt 1fr;gap:8pt;padding:2pt 0;font-size:8.8pt;line-height:1.42}
     .intro-grid li:first-child{padding-top:0}
-    .intro-grid .k{font-size:9.2pt}
-
-    .entry{margin:0 0 8pt}
-    .entry + .entry{padding-top:6pt}
-    .entry-side{margin-bottom:7pt;padding-bottom:6pt}
-    .entry-title{font-size:13pt}
-    .entry-sub{font-size:9pt;margin-left:7pt}
-    .entry-desc{font-size:9.2pt;line-height:1.55;margin-top:4pt}
-    dl.meta{font-size:8.9pt;margin-top:5pt;gap:1pt 14pt}
+    .intro-grid .k{font-size:8.6pt}
+    .entry{margin:0 0 5pt}
+    .entry + .entry{padding-top:5pt}
+    .entry-side{margin-bottom:4pt;padding-bottom:4pt}
+    .entry-title{font-size:11.5pt}
+    .entry-sub{font-size:8.6pt;margin-left:6pt}
+    .entry-desc{font-size:8.7pt;line-height:1.42;margin-top:2pt}
+    dl.meta{font-size:8.4pt;margin-top:2.5pt;gap:0 12pt}
     dl.meta div{gap:4pt}
-    dl.meta dt{font-size:8.2pt}
+    dl.meta dt{font-size:7.8pt}
     dl.meta dd a{border-bottom:0.5pt solid #b9bec6}
     dl.meta dd a + a{margin-left:9pt}
-    .chips{gap:2.8pt;margin-top:5pt}
-    .chips li{font-size:7.6pt;padding:1pt 5pt;line-height:1.5}
-
-    .env{margin:0 0 7pt;padding:4pt 7pt;font-size:8.7pt;line-height:1.5;border-radius:2pt}
+    .chips{gap:2.4pt;margin-top:3pt}
+    .chips li{font-size:7.2pt;padding:0.4pt 4.5pt;line-height:1.45}
+    .env{margin:0 0 5pt;padding:3pt 6pt;font-size:8.4pt;line-height:1.42;border-radius:2pt}
     .env .lb{margin-right:5pt}
-    .topic{margin:0 0 6pt}
-    .topic h3{font-size:10pt;line-height:1.42;margin-bottom:3.2pt;grid-template-columns:12pt 1fr;gap:2pt}
+    .topic{margin:0 0 3.5pt}
+    .topic h3{font-size:9.2pt;line-height:1.38;margin-bottom:1.5pt;grid-template-columns:12pt 1fr;gap:2pt}
     .topic ul{padding-left:13pt}
-    .topic li{font-size:9.4pt;line-height:1.54;margin-bottom:1.4pt}
-
-    .edu-side .school{font-size:11pt}
-    .edu-side .degree{font-size:9pt;margin-left:7pt}
-    .edu-main dl{font-size:9.2pt;margin-top:4pt;gap:1pt 14pt}
+    .topic li{font-size:8.7pt;line-height:1.42;margin-bottom:0.6pt}
+    .summary li{font-size:8.9pt}
+    .edu-side .school{font-size:10pt}
+    .edu-side .degree{font-size:8.6pt;margin-left:6pt}
+    .edu-main dl{font-size:8.6pt;margin-top:2pt;gap:0 12pt}
     .edu-main dl div{gap:4pt}
-    .edu-main dt{font-size:8.2pt}
-
+    .edu-main dt{font-size:7.8pt}
     .ai-grid,.awards{gap:0 18pt}
-    .ai-grid li,.awards li{padding:2.6pt 0;font-size:9pt;line-height:1.5}
+    .ai-grid li,.awards li{padding:1.6pt 0;font-size:8.6pt;line-height:1.4}
     .ai-grid li{grid-template-columns:46pt 1fr;gap:6pt}
-    .ai-grid .k{font-size:8.8pt}
+    .ai-grid .k{font-size:8.4pt}
     .awards li{grid-template-columns:1fr auto;gap:6pt}
-    .awards .d{font-size:8pt;padding-right:2pt}
-
+    .awards .d{font-size:7.8pt;padding-right:2pt}
     .sec-head,.edu,header.masthead,.entry-side,.env,dl.meta,.chips,.intro-grid li{break-inside:avoid;page-break-inside:avoid}
     .sec-head,.entry-side,.env{break-after:avoid;page-break-after:avoid}
   }

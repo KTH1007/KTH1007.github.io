@@ -37,6 +37,8 @@ def main() -> None:
         )
         if not loaded:
             raise SystemExit("Pretendard 폰트를 불러오지 못했습니다. fonts/pretendard 경로를 확인하세요.")
+        page.set_viewport_size({"width": 703, "height": 1000})
+        height = page.evaluate("document.querySelector('.page').getBoundingClientRect().height")
         page.pdf(
             path=str(OUTPUT),
             format="A4",
@@ -48,7 +50,7 @@ def main() -> None:
     pages = len(re.findall(rb"/Type\s*/Page[^s]", OUTPUT.read_bytes()))
     print(f"생성: {OUTPUT} ({pages}쪽)")
     if os.environ.get("GITHUB_ACTIONS"):
-        print(f"::notice title=resume.pdf::A4 {pages}쪽")
+        print(f"::notice title=resume.pdf::A4 {pages}쪽, 본문 높이 {round(height)}px (한 쪽 약 1039px)")
 
 
 if __name__ == "__main__":
