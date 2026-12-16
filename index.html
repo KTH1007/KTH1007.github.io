@@ -531,7 +531,7 @@
       </div>
       <div class="entry-main">
         <div class="topic">
-          <h3><span class="num">1.</span><span>커밋 뒤에도 DB 연결을 쥐던 리스너를 걷어내 홀드 p95 <span class="m">3,018ms -&gt; 11~15ms</span> (승격 초당 100건)</span></h3>
+          <h3><span class="num">1.</span><span>커밋 뒤에도 DB 연결을 쥐던 리스너를 걷어내 홀드 p95 <span class="m">3,018ms -&gt; 11~15ms</span></span></h3>
           <ul>
             <li><span class="lb">원인:</span> 앱 CPU와 DB는 한가한데 커넥션 풀 20개가 모두 사용 중이었고 AFTER_COMMIT 리스너가 연결을 쥔 채 Redis를 호출</li>
             <li><span class="lb">판단:</span> 풀 증설 대신 점유 시간 단축을 택해 트랜잭션이 끝난 뒤 Redis 동기화를 직접 호출</li>
@@ -572,7 +572,7 @@
       <div class="entry-side">
         <h2 class="entry-title">모각작</h2>
         <p class="entry-sub">몰입 공간 공유 서비스</p>
-        <p class="entry-desc">친구들과 집중과 휴식 상태를 실시간으로 공유하고 그룹 타이머로 함께 몰입하는 서비스입니다. 가입자 70명이 쓰는 동안 백엔드 개발과 운영 장애 대응을 맡았습니다.</p>
+        <p class="entry-desc">친구들과 집중과 휴식 상태를 실시간으로 공유하고 그룹 타이머로 함께 몰입하는 서비스이며 가입자는 70명입니다.</p>
         <dl class="meta">
           <div><dt>기간</dt><dd>2026.02 ~ 2026.06</dd></div>
           <div><dt>인원</dt><dd>9인 (기획 1, 디자인 2, FE 3, BE 3)</dd></div>
