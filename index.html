@@ -461,7 +461,7 @@
     <ul>
       <li>라피치에서 상담원이 쓰는 관리 페이지의 백엔드 기능을 4개월간 개발했고 가입자 70명인 모각작에서 서버 장애를 복구했습니다.</li>
       <li>지표만으로 원인이 보이지 않을 때 같은 조건의 대조군으로 비교해 원인을 찾습니다.</li>
-      <li>기술은 내주는 것과 얻는 것을 따져 고릅니다.</li>
+      <li>1인 프로젝트 Ticket Rush에서 이중 판매 차단은 같은 좌석 동시 요청 통합 테스트로, DB 연결 고갈 해결은 k6 부하 테스트로 확인했습니다.</li>
       <li>동시에 들어오는 요청의 최종 판정은 DB에 두어 정합성을 지킵니다.</li>
     </ul>
   </div>
@@ -531,34 +531,24 @@
       </div>
       <div class="entry-main">
         <div class="topic">
-          <h3><span class="num">1.</span><span>커밋 뒤에도 DB 연결을 쥐던 리스너를 걷어내 홀드 p95 <span class="m">3,018ms -&gt; 11~15ms</span></span></h3>
+          <h3><span class="num">1.</span><span>결제 결과를 Redis 좌석 상태에 반영하는 리스너를 넣은 뒤 <span class="m">17.6ms에서 3,018ms로</span> 느려진 홀드 p95의 원인을 빌드 비교로 찾아 <span class="m">11~15ms로</span> 복구</span></h3>
           <ul>
-            <li><span class="lb">원인:</span> 앱 CPU와 DB는 한가한데 커넥션 풀 20개가 모두 사용 중이었고 AFTER_COMMIT 리스너가 연결을 쥔 채 Redis를 호출</li>
-            <li><span class="lb">판단:</span> 풀 증설 대신 점유 시간 단축을 택해 트랜잭션이 끝난 뒤 Redis 동기화를 직접 호출</li>
-            <li><span class="lb">검증:</span> 리스너를 붙인 빌드와 뗀 빌드에 같은 요청을 넣어 연결 반납 시점을 비교하고 Hikari 대기 0 확인</li>
+            <li><span class="lb">원인:</span> 리스너가 커밋 뒤에도 DB 연결을 쥔 채 Redis를 호출해 커넥션 풀 20개가 고갈</li>
+            <li><span class="lb">해결:</span> 풀 증설 대신 점유 시간을 줄이려고 트랜잭션이 끝난 뒤 직접 호출</li>
           </ul>
         </div>
         <div class="topic">
-          <h3><span class="num">2.</span><span>순번 조회 간격을 순번에 비례하게 바꿔 조회 요청 <span class="m">약 10배 감소</span>, 홀드 성공률 <span class="m">3% -&gt; 99.8%</span> (로컬 재현 기준)</span></h3>
+          <h3><span class="num">2.</span><span>좌석 판정을 DB 조건부 UPDATE 한 문장에 맡겨 <span class="m">이중 판매 차단</span></span></h3>
           <ul>
-            <li><span class="lb">문제:</span> 15초 고정 간격이면 대기자 50만 명이 초당 약 3.3만 건을 보내 홀드 성공률이 3%</li>
-            <li><span class="lb">개선:</span> 서버가 다음 조회 시점을 알려 주게 바꿔 같은 기준 초당 약 3,158건(계산값). 100위 안은 2초, 그 밖은 앞까지 걸리는 시간의 1/4을 15초에서 5분 사이로 적용</li>
-            <li><span class="lb">검증:</span> 요청률로 재현한 조회 부하에 홀드 초당 100건을 30초 넣어 p95가 10초 시간 초과에서 177ms로 단축</li>
+            <li><span class="lb">설계:</span> Redis는 이미 잡힌 좌석 요청을 거르는 1차 필터로만 쓰고 확정은 DB가 판정</li>
+            <li><span class="lb">검증:</span> Redis 필터와 DB 판정을 거치는 같은 좌석 동시 요청 통합 테스트 5회 모두 성공 1건</li>
           </ul>
         </div>
         <div class="topic">
-          <h3><span class="num">3.</span><span>좌석 판정을 DB 조건부 UPDATE 한 문장에 맡겨 <span class="m">이중 판매 차단</span></span></h3>
+          <h3><span class="num">3.</span><span>실패 응답까지 재생되는 결제 멱등키를 Toss 테스트 환경 호출로 확인하고 실패 시도별 키로 교체</span></h3>
           <ul>
-            <li><span class="lb">설계:</span> Redis Lua SET NX PX는 이미 잡힌 좌석 요청이 DB 연결을 붙잡지 않게 거르는 1차 필터로만 쓰고 확정은 AVAILABLE 조건부 UPDATE, 영향 행이 0이면 409</li>
-            <li><span class="lb">이유:</span> 조회 뒤 갱신하는 두 단계를 한 문장으로 줄여 경합 구간을 없애고 Redis 키가 TTL 만료나 응답 유실로 어긋나도 DB 판정이 남게 함</li>
-            <li><span class="lb">검증:</span> 같은 좌석에 5개 스레드가 동시에 요청하는 통합 테스트를 5회 반복해 매번 성공 1건, e2e에서도 이중 판매 없음</li>
-          </ul>
-        </div>
-        <div class="topic">
-          <h3><span class="num">4.</span><span>실패 응답까지 재생되는 결제 멱등키를 Toss 테스트 환경 호출로 확인하고 실패 시도별 키로 교체</span></h3>
-          <ul>
-            <li><span class="lb">확인:</span> mockk 테스트로는 잡히지 않아 Toss 테스트 환경에 직접 호출했고 4xx와 5xx 모두 같은 키로 재요청하면 첫 응답이 그대로 돌아옴</li>
-            <li><span class="lb">개선:</span> 응답이 돌아온 실패마다 승인 키를 시도 횟수로 바꾸고 이미 승인된 결제는 새 키로 받는 구분된 에러를 조회로 판정</li>
+            <li><span class="lb">확인:</span> 모의 객체 테스트로는 잡히지 않던 동작</li>
+            <li><span class="lb">해결:</span> 응답이 돌아온 실패마다 승인 키를 바꾸고 이미 승인된 결제는 조회로 판정</li>
           </ul>
         </div>
       </div>
