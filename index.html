@@ -459,10 +459,9 @@
   <div class="sec-head"><h2>요약</h2></div>
   <div class="topic summary">
     <ul>
-      <li>라피치에서 상담원이 쓰는 관리 페이지의 백엔드 기능을 4개월간 개발했고 가입자 70명인 모각작에서 서버 장애를 복구했습니다.</li>
-      <li>지표만으로 원인이 보이지 않을 때 같은 조건의 대조군으로 비교해 원인을 찾습니다.</li>
-      <li>1인 프로젝트 Ticket Rush에서 이중 판매 차단은 같은 좌석 동시 요청 통합 테스트로, DB 연결 고갈 해결은 k6 부하 테스트로 확인했습니다.</li>
-      <li>동시에 들어오는 요청의 최종 판정은 DB에 두어 정합성을 지킵니다.</li>
+      <li>상담원 관리 페이지의 백엔드를 4개월간 개발하고 가입자 70명 서비스의 장애를 복구한 신입 백엔드 개발자입니다.</li>
+      <li>3,018ms까지 느려진 좌석 홀드 p95를 11~15ms로 되돌렸고, 엑셀 다운로드의 메모리 증가분을 298MB에서 148MB로 줄였습니다.</li>
+      <li>지표만으로 원인이 보이지 않으면 같은 조건의 대조군과 비교해 찾습니다.</li>
     </ul>
   </div>
 
@@ -518,12 +517,12 @@
       <div class="entry-side">
         <h2 class="entry-title">Ticket Rush</h2>
         <p class="entry-sub">콘서트 티켓 예매 시스템</p>
-        <p class="entry-desc">오픈런 트래픽은 Redis 대기열로 흡수하고 좌석과 결제의 정합성은 DB가 최종 판정하게 만든 예매 시스템입니다. 목표는 대기자 50만 명에 승격 초당 100명이고 수치는 로컬 환경(CPU 10코어)의 Docker Compose와 k6, 가짜 PG로 측정했습니다.</p>
+        <p class="entry-desc">오픈런 트래픽은 Redis 대기열로 흡수하고 좌석과 결제의 정합성은 DB가 최종 판정하게 만든 예매 시스템입니다. 목표는 대기자 50만 명에 승격 초당 100명이고 이 규모의 부하를 앱 1대(2코어)에 걸어 측정했습니다. 수치는 로컬 환경(CPU 10코어)의 Docker Compose와 k6, 가짜 PG로 측정했습니다.</p>
         <dl class="meta">
           <div><dt>기간</dt><dd>2026.08 ~ 2026.11</dd></div>
           <div><dt>인원</dt><dd>1인</dd></div>
           <div><dt>담당</dt><dd>백엔드 전체 설계와 구현</dd></div>
-          <div><dt>링크</dt><dd><a href="https://github.com/KTH1007/ticket-rush" target="_blank" rel="noopener"><span class="nb">github.com/</span><wbr><span class="nb">KTH1007/</span><wbr><span class="nb">ticket-rush</span></a></dd></div>
+          <div><dt>링크</dt><dd><a href="https://github.com/KTH1007/ticket-rush" target="_blank" rel="noopener"><span class="nb">github.com/</span><wbr><span class="nb">KTH1007/</span><wbr><span class="nb">ticket-rush</span></a><a href="https://github.com/KTH1007/ticket-rush/blob/main/docs/capacity.md" target="_blank" rel="noopener">용량 측정 기록</a></dd></div>
         </dl>
         <ul class="chips">
           <li>Kotlin</li><li>Spring Boot</li><li>PostgreSQL</li><li>Redis(Lua)</li><li>k6</li><li>Docker</li>
@@ -599,7 +598,7 @@
       <div class="entry-side">
         <h2 class="entry-title">Study-Recruit</h2>
         <p class="entry-sub">스터디 모집 플랫폼</p>
-        <p class="entry-desc">java와 자바 표기 차이로 검색 결과가 갈리던 문제를 nori와 동의어 필터 기반 Elasticsearch로 해결하고 EC2 앱서버 2대와 nginx 구성에서 500 가상 유저 에러율 0.01%, p95 277ms 확인</p>
+        <p class="entry-desc">Java와 자바 표기 차이로 검색 결과가 갈리던 문제를 nori와 동의어 필터 기반 Elasticsearch로 해결하고 EC2 한 대에 앱 서버 2대와 nginx를 띄운 구성에서 가상 사용자 500명 부하에 에러율 0.01%, p95 277ms 확인</p>
         <dl class="meta">
           <div><dt>기간</dt><dd>2026.03 ~ 2026.07</dd></div>
           <div><dt>인원</dt><dd>1인</dd></div>
