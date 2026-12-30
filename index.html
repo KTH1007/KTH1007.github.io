@@ -490,7 +490,7 @@
       </div>
       <div class="entry-main">
         <div class="topic">
-          <h3><span class="num">1.</span><span>상담 내역 엑셀 다운로드의 OOM 위험을 측정으로 확인하고 청크 적재로 메모리 증가분을 절반으로 감소 <span class="m">(298MB -&gt; 148MB, 더미 4,000행 VmRSS 기준)</span></span></h3>
+          <h3><span class="num">1.</span><span>상담 내역 엑셀 다운로드의 OOM 위험을 측정으로 확인하고 SXSSF 전환으로 메모리 증가분을 절반으로 감소 <span class="m">(298MB -&gt; 148MB, 더미 4,000행 VmRSS 기준)</span></span></h3>
           <ul>
             <li><span class="lb">문제:</span> 하루 최대 8만 행을 한 번에 메모리에 올리는 구조라 1GB 힙에서 OOM 위험</li>
             <li><span class="lb">원인:</span> XSSF가 워크북 전체를 힙에 올리고 DB 조회도 전체 건수를 한 번에 읽음</li>
@@ -499,11 +499,16 @@
           </ul>
         </div>
         <div class="topic">
-          <h3><span class="num">2.</span><span>필터 조합마다 조인하던 통계 조회를 집계 테이블로 바꿔 스캔 행 <span class="m">3,939 -&gt; 14</span> (더미 데이터, EXPLAIN ANALYZE 기준)</span></h3>
+          <h3><span class="num">2.</span><span>필터 조합마다 조인하던 통계 조회를 <span class="m">1시간 주기 집계 테이블로</span> 전환</span></h3>
           <ul>
             <li><span class="lb">문제:</span> 필터 조합마다 여러 테이블을 조인해 집계했고 원본이 일 단위로 쌓여 조회 비용이 함께 증가</li>
             <li><span class="lb">판단:</span> 캐시 키가 매번 달라 Redis 캐시는 히트율이 낮다고 보고 제외, 최대 1시간 지연 반영을 받아들이고 1시간 주기 스케줄러가 갱신하는 집계 테이블 도입</li>
-            <li><span class="lb">검증:</span> IGNORE INDEX 대조군으로 카디널리티와 복합 인덱스 컬럼 순서를 확인</li>
+          </ul>
+        </div>
+        <div class="topic">
+          <h3><span class="num">3.</span><span>집계 쿼리에 복합 인덱스를 설계해 스캔 행 <span class="m">3,939 -&gt; 14</span> (더미 데이터, EXPLAIN ANALYZE 기준)</span></h3>
+          <ul>
+            <li><span class="lb">검증:</span> IGNORE INDEX로 인덱스를 끈 대조군과 비교</li>
           </ul>
         </div>
       </div>
@@ -517,7 +522,7 @@
       <div class="entry-side">
         <h2 class="entry-title">Ticket Rush</h2>
         <p class="entry-sub">콘서트 티켓 예매 시스템</p>
-        <p class="entry-desc">오픈런 트래픽은 Redis 대기열로 흡수하고 좌석과 결제의 정합성은 DB가 최종 판정하게 만든 예매 시스템입니다. 목표는 대기자 50만 명에 승격 초당 100명이고 이 규모의 부하를 앱 1대(2코어)에 걸어 측정했습니다. 수치는 로컬 환경(CPU 10코어)의 Docker Compose와 k6, 가짜 PG로 측정했습니다.</p>
+        <p class="entry-desc">오픈런 트래픽은 Redis 대기열로 흡수하고 좌석과 결제의 정합성은 DB가 최종 판정하게 만든 예매 시스템입니다. 목표는 대기자 50만 명에 승격 초당 100명이고 이 규모의 부하를 앱 1대(2코어)에 걸어 측정했습니다. 수치는 로컬 환경(CPU 10코어)의 Docker Compose와 k6, 가짜 PG로 측정했습니다. 최종 측정 4회 모두 홀드와 결제는 기준을 지켰고, 순번 조회까지 전부 충족한 것은 1회입니다.</p>
         <dl class="meta">
           <div><dt>기간</dt><dd>2026.08 ~ 2026.11</dd></div>
           <div><dt>인원</dt><dd>1인</dd></div>
@@ -598,15 +603,26 @@
       <div class="entry-side">
         <h2 class="entry-title">Study-Recruit</h2>
         <p class="entry-sub">스터디 모집 플랫폼</p>
-        <p class="entry-desc">Java와 자바 표기 차이로 검색 결과가 갈리던 문제를 nori와 동의어 필터 기반 Elasticsearch로 해결하고 EC2 한 대에 앱 서버 2대와 nginx를 띄운 구성에서 가상 사용자 500명 부하에 에러율 0.01%, p95 277ms 확인</p>
+        <p class="entry-desc">스터디 모집부터 지원, 실시간 채팅, 알림까지 처리하는 플랫폼입니다. EC2 한 대에 앱 서버 2대와 nginx를 띄운 구성에서 가상 사용자 500명 부하에 에러율&nbsp;0.01%, p95&nbsp;277ms를 확인했습니다.</p>
         <dl class="meta">
           <div><dt>기간</dt><dd>2026.03 ~ 2026.07</dd></div>
           <div><dt>인원</dt><dd>1인</dd></div>
           <div><dt>링크</dt><dd><a href="https://github.com/KTH1007/study-recruit-platform" target="_blank" rel="noopener"><span class="nb">github.com/</span><wbr><span class="nb">KTH1007/</span><wbr><span class="nb">study-recruit-platform</span></a></dd></div>
         </dl>
         <ul class="chips">
-          <li>Kotlin</li><li>Spring Boot</li><li>Elasticsearch</li><li>Kafka</li>
+          <li>Kotlin</li><li>Spring Boot</li><li>Elasticsearch</li><li>Kafka</li><li>Redis</li>
         </ul>
+      </div>
+      <div class="entry-main">
+        <div class="topic">
+          <h3><span class="num">1.</span><span>Java와 자바 표기 차이로 갈리던 검색 결과를 <span class="m">nori와 동의어 필터 기반 Elasticsearch로</span> 해결</span></h3>
+        </div>
+        <div class="topic">
+          <h3><span class="num">2.</span><span>동시 지원 때 나던 500 에러를 게시글 행 비관적 락과 409 응답으로 해결, <span class="m">동시 20건 모두 201 또는 409로 응답</span></span></h3>
+        </div>
+        <div class="topic">
+          <h3><span class="num">3.</span><span>게시글 단건 조회에 Redis 캐시를 적용해 <span class="m">p95 5.38초 -&gt; 97.6ms</span> (단일 EC2, k6)</span></h3>
+        </div>
       </div>
     </div>
   </article>
